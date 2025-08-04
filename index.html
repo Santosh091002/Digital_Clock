@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Clock</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      .container {
+        height: 100vh;
+        background-image: linear-gradient(
+          to bottom right,
+          black,
+          lightgray,
+          black
+        );
+        border: 2px solid black;
+      }
+
+      .flex {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .font {
+        font-size: 150px;
+        font-weight: bold;
+      }
+
+      .hours {
+        height: 200px;
+        width: 200px;
+      }
+
+      .minutes {
+        height: 200px;
+        width: 200px;
+      }
+
+      .clockblk {
+        padding: 20px;
+        text-shadow: 0px 0px 20px rgba(0, 0, 0, 0.5);
+        border-radius: 20px;
+        box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(20px);
+        animation: glow 3s ease-in-out infinite alternate both,
+                   floaty 9s ease infinite;
+        transition: 2s linear 0.5s;
+      }
+
+      .clockblk:hover{
+        animation: spin 5s linear infinite;
+        cursor: pointer;
+        background-color: black;
+        color: white;
+      }
+
+      .gap {
+        height: 200px;
+        width: 50px;
+      }
+
+      .seconds {
+        height: 200px;
+        width: 200px;
+      }
+
+      @keyframes glow {
+        from {
+          box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+          color: cyan;
+        }
+        to {
+          box-shadow: 0 0 40px rgba(0, 255, 255, 1);
+          color: white;
+        }
+      }
+
+      @keyframes floaty {
+        0%, 100%{
+            transform: translateY(0px);
+        }
+
+        25%{
+            transform: translateY(-60px);
+        }
+
+        50%{
+            transform: translateY(60px);
+        }
+
+        75%{
+            transform: translateY(-60px);
+        }
+      }
+
+
+      @keyframes spin {
+        
+        from{
+            transform: rotateY(0deg)
+        }
+
+        to{
+            transform: rotateY(360deg)
+        }
+
+
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container flex">
+      <div class="clockblk flex">
+        <div class="hours flex font"></div>
+        <div class="gap font">:</div>
+        <div class="minutes flex font"></div>
+        <div class="gap font">:</div>
+        <div class="seconds flex font"></div>
+      </div>
+    </div>
+    <script src="index.js"></script>
+  </body>
+</html>
